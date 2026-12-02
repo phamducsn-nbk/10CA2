@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lớp 10CA2 – NBK Cầu Giấy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: vui, trẻ trung, ấm áp như một cuốn lưu bút của lớp
+IDEA: trang vở ô li + bảng đen lớp học, mỗi mục là một trang dán sticker
+PICTURE: bảng đen lớn ghi "10CA2" bằng phấn, quanh là hình vẽ phấn của 7 mục
+COLOUR and TYPE: xanh mực cobalt chủ đạo, giấy trắng ô li, vàng phấn làm điểm nhấn; Baloo 2 + Be Vietnam Pro + Patrick Hand cho chữ phấn
+LAYOUT: thanh menu dính, hero bảng đen toàn chiều rộng, các mục xếp lần lượt, xếp chồng dưới 600px
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbf7,#0f1530);--paper:light-dark(#ffffff,#161e40);--ink:light-dark(#141a33,#eef0fa);
+--muted:light-dark(#555c78,#a9b0d0);--blue:light-dark(#1d3fbf,#7d97ff);--blueBg:#1d3fbf;--deep:#13246e;
+--yellow:#ffd23f;--coral:#ff6b57;--line:light-dark(#dfe4f3,#26305c);--grid:light-dark(#e9edf8,#1b2450);--board:#20463a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.5vw,46px);color:var(--blue)}h3{font-size:21px}
+p{margin:.4em 0}a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.lead{color:var(--muted);max-width:62ch;margin-top:10px}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:26px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--blueBg);color:#fff;box-shadow:0 2px 0 var(--deep)}
+nav .wrap{display:flex;align-items:center;gap:14px;padding:8px max(3vw,12px)}
+.logo{font:800 22px "Baloo 2";text-decoration:none;display:flex;gap:8px;align-items:center;flex:none}
+.logo b{background:var(--yellow);color:var(--deep);border-radius:8px;padding:0 8px}
+.menu{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.menu a{flex:none;text-decoration:none;font-weight:500;font-size:14px;padding:12px 12px;border-radius:10px;white-space:nowrap}
+.menu a:hover,.menu a.on{background:rgba(255,255,255,.16)}
+.menu a.on{box-shadow:inset 0 -3px 0 var(--yellow)}
+/* hero */
+.hero{background:var(--blueBg) radial-gradient(rgba(255,255,255,.13) 2px,transparent 2.6px) 0 0/22px 22px;color:#fff;padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(56px,6vw,86px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
+.big small{display:block;font:400 clamp(24px,3vw,32px) "Patrick Hand",cursive;margin:16px 0 0}
+.name{display:block;font:800 clamp(88px,15vw,176px)/.9 "Baloo 2",sans-serif;color:var(--yellow);-webkit-text-stroke:3px var(--deep);text-shadow:7px 7px 0 var(--coral);transform:rotate(-4deg);transform-origin:left bottom;margin:6px 0 10px}
+.stk{display:inline-block;background:#fff;color:var(--deep);font-weight:700;font-size:15px;padding:6px 14px;border-radius:10px;box-shadow:3px 3px 0 var(--deep);transform:rotate(-2deg)}
+.stage{position:relative}
+.boardWrap{position:relative;transform:rotate(1.5deg)}
+.tape{position:absolute;z-index:2;width:96px;height:26px;background:rgba(255,210,63,.8);top:-12px}
+.t1{left:24px;transform:rotate(-8deg)}.t2{right:24px;transform:rotate(7deg)}
+.s2{position:absolute;z-index:3;right:18%;bottom:-16px;background:var(--coral);color:#fff;transform:rotate(-5deg)}
+.sk{position:absolute;z-index:3;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.25))}
+.smile{width:70px;left:-18px;bottom:-24px;transform:rotate(-12deg)}
+.heart{width:52px;right:-14px;top:34%;transform:rotate(12deg)}
+.hero .fact{transform:rotate(-1deg)}.hero .fact:nth-child(2){transform:rotate(1.2deg)}
+.ribbon{position:relative;z-index:2;margin:-26px -20px 0;background:var(--yellow);color:var(--deep);border-block:3px solid var(--deep);transform:rotate(-1.6deg);overflow:hidden;font:800 clamp(18px,2.4vw,24px) "Baloo 2",sans-serif}
+.track{display:flex;width:max-content;animation:mq 28s linear infinite}
+.track span{padding:8px 16px;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* thầy chủ nhiệm */
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:start}
+.tphoto{position:relative;margin:0 auto;max-width:320px;width:100%;background:var(--paper);padding:14px 14px 18px;border-radius:6px;box-shadow:0 10px 24px rgba(10,20,60,.18);transform:rotate(-2.5deg)}
+.tpic{aspect-ratio:1;overflow:hidden;border-radius:3px}.tpic svg{width:100%;height:100%;display:block}
+.tphoto figcaption{font:28px "Patrick Hand",cursive;text-align:center;margin-top:8px}
+.s4{position:absolute;top:-14px;right:-10px;background:var(--yellow);transform:rotate(6deg)}
+.msg{margin:20px 0 0;background:var(--blueBg);color:#fff;border-radius:18px;padding:18px 22px;position:relative}
+.msg p{font:22px/1.35 "Patrick Hand",cursive;margin-top:6px}
+.thx{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.thx div{background:light-dark(#ffe1dc,#3d2320);border-radius:14px;padding:10px 14px;max-width:100%;transform:rotate(-1deg)}
+.thx div:nth-child(even){transform:rotate(1deg);background:light-dark(#e2f6ec,#1c3a2c)}
+.thx b{display:block;font-size:13px;color:var(--muted)}
+@media(min-width:860px){.tgrid{grid-template-columns:300px minmax(0,1fr);gap:48px}}
+.hero .sub{font-size:18px;opacity:.9;max-width:60ch}
+.boardWrap{background:#8a5a2b;border-radius:18px;padding:14px;box-shadow:0 18px 0 -6px var(--deep),0 24px 40px rgba(0,0,0,.35)}
+.board{position:relative;aspect-ratio:16/7;min-height:260px;background:radial-gradient(ellipse at 30% 20%,#2c5a4b,var(--board) 70%);border-radius:8px;overflow:hidden}
+.board svg{position:absolute;inset:0;width:100%;height:100%}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{text-decoration:none;background:#fff;color:var(--deep);font-weight:700;padding:10px 16px;border-radius:999px;box-shadow:0 3px 0 var(--deep);min-height:44px;display:inline-flex;align-items:center}
+.chips a:hover{background:var(--yellow)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.fact{background:rgba(255,255,255,.1);border-radius:14px;padding:14px 16px}
+.fact b{display:block;font:800 30px "Baloo 2";color:var(--yellow)}
+.note{font-size:13px;opacity:.8}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:20px;position:relative}
+.card .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--yellow);color:var(--deep);margin-bottom:12px}
+.card .ic svg{width:26px;height:26px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:light-dark(#e7ecff,#24306a);color:var(--blue)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:500}
+.tabs button[aria-pressed=true]{background:var(--blueBg);border-color:var(--blueBg);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+/* timetable */
+.tt{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.periods{list-style:none;margin:0;padding:0}
+.periods li{display:grid;grid-template-columns:5.5em 1fr;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);align-items:baseline}
+.periods time{font:800 20px "Baloo 2";color:var(--blue);white-space:nowrap}
+.periods small{color:var(--muted)}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;background:var(--blueBg);border-radius:9px}
+/* sport / art */
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.match{display:grid;grid-template-columns:4.5em 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.match .d{font:800 18px "Baloo 2";color:var(--blue);white-space:nowrap}
+.score{font:800 20px "Baloo 2";white-space:nowrap}
+.win{color:#1f9d55}.lose{color:var(--coral)}
+/* timeline */
+.tl{list-style:none;margin:0;padding:0 0 0 28px;border-left:4px solid var(--blueBg)}
+.tl li{position:relative;padding:0 0 26px 18px}
+.tl li::before{content:"";position:absolute;left:-40px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--yellow);border:4px solid var(--blueBg)}
+.tl time{font-weight:700;color:var(--blue);font-size:14px}
+/* profiles */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tools input,.tools select,form input,form textarea,form select{border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 14px;min-height:44px;font-size:16px}
+.tools input{flex:1 1 220px}
+.pf{cursor:pointer;text-align:center;transition:transform .2s}
+.pf:hover{transform:translateY(-4px) rotate(-1deg)}
+.pf svg{width:96px;height:96px;margin:0 auto 10px;display:block}
+.pf .role{color:var(--muted);font-size:14px}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+/* album */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+.ph{margin:0;background:var(--paper);padding:10px 10px 14px;border-radius:6px;box-shadow:0 6px 16px rgba(10,20,60,.15);cursor:pointer;transition:transform .2s}
+.ph:nth-child(odd){transform:rotate(-1.2deg)}.ph:nth-child(even){transform:rotate(1deg)}
+.ph:hover{transform:rotate(0) scale(1.03)}
+.ph .img{aspect-ratio:4/3;border-radius:3px;overflow:hidden;background:var(--line)}
+.ph .img svg,.ph .img img{width:100%;height:100%;display:block;object-fit:cover}
+.ph figcaption{font:20px "Patrick Hand",cursive;margin-top:6px;line-height:1.2}
+.ph small{color:var(--muted);font-size:13px}
+.up{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:var(--deep);font-weight:700;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+.up input{position:absolute;opacity:0;width:1px;height:1px}
+/* daily */
+.feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px;margin-top:20px}
+.post{background:light-dark(#fff7cf,#3a3416);border-radius:4px;padding:18px 18px 14px;box-shadow:0 6px 14px rgba(10,20,60,.12);position:relative}
+.post::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;margin-left:-35px;background:rgba(255,107,87,.55);transform:rotate(-3deg)}
+.post p{font:21px/1.35 "Patrick Hand",cursive}
+.post footer{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;margin-top:8px;gap:8px}
+.like{border:0;background:none;cursor:pointer;min-height:44px;padding:0 6px;font-weight:700;color:var(--coral)}
+form.new{display:grid;grid-template-columns:minmax(0,1fr) 180px auto;gap:10px;margin-top:8px}
+form.new textarea{grid-column:1/-1;min-height:84px;resize:vertical}
+.btn{border:0;background:var(--blueBg);color:#fff;font-weight:700;border-radius:12px;padding:10px 20px;min-height:44px;cursor:pointer}
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(8,12,35,.75);display:none;place-items:center;padding:16px}
+.modal.open{display:grid}
+.box{background:var(--paper);border-radius:20px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:22px;position:relative}
+.box .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--line);cursor:pointer;font-size:22px}
+.lbimg{aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#000}
+.lbimg svg,.lbimg img{width:100%;height:100%;object-fit:contain;display:block}
+.lbnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.pfd{display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px;align-items:start}
+.pfd dl{display:grid;grid-template-columns:7em 1fr;gap:6px 12px;margin:12px 0 0}
+.pfd dt{color:var(--muted)}.pfd dd{margin:0}
+footer.site{background:var(--deep);color:#dfe5ff;padding:40px max(5vw,16px)}
+footer.site .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+footer.site h3{color:var(--yellow)}
+.alt{background:light-dark(rgba(29,63,191,.05),rgba(125,151,255,.05))}
+@media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center}.hero .wrap>.intro{order:0}}
+@media(max-width:760px){.tt{grid-template-columns:minmax(0,1fr)}form.new{grid-template-columns:minmax(0,1fr)}.pfd{grid-template-columns:minmax(0,1fr)}.pfd svg{width:110px;margin:0 auto}}
+@media(max-width:600px){.logo span{display:none}.board{aspect-ratio:4/3}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pf,.ph{transition:none}.chalk{animation:none!important;stroke-dashoffset:0!important}.track{animation:none}}
+.chalk{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Điều hướng chính"><div class="wrap">
+  <a class="logo" href="#trang-chu"><b>10CA2</b><span>NBK Cầu Giấy</span></a>
+  <div class="menu" id="menu">
+    <a href="#thay-chu-nhiem">Thầy chủ nhiệm</a><a href="#hoc-tap">Học tập</a><a href="#the-thao">Thể thao</a><a href="#van-nghe">Văn nghệ</a><a href="#thanh-tich">Thành tích</a><a href="#profile">Profile học sinh</a><a href="#album">Album sự kiện</a><a href="#thuong-ngay">Chuyện thường ngày</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="trang-chu"><div class="wrap">
+  <div class="intro">
+    <span class="stk">THPT Nguyễn Bỉnh Khiêm – Cầu Giấy</span>
+    <h1 class="big"><small>Hello, tụi mình là</small><span class="name">10CA2</span></h1>
+    <p class="sub" style="margin:8px 0 22px">Học hết mình, chơi hết nấc, “quẩy” hết cỡ! Ngôi nhà chung của 42 thành viên lầy lội nhưng siêu đoàn kết, do thầy <b style="color:var(--yellow)">Diễn Vũ</b> làm thuyền trưởng.</p>
+    <div class="chips">
+      <a href="#thay-chu-nhiem">Thầy chủ nhiệm</a><a href="#hoc-tap">Học tập</a><a href="#the-thao">Thể thao</a><a href="#van-nghe">Văn nghệ</a><a href="#thanh-tich">Thành tích</a><a href="#profile">Profile</a><a href="#album">Album</a><a href="#thuong-ngay">Thường ngày</a>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="boardWrap"><span class="tape t1"></span><span class="tape t2"></span><span class="stk s2">#teamCA2</span>
+      <svg class="sk smile" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#ffd23f" stroke="#13246e" stroke-width="4"/><circle cx="23" cy="26" r="4" fill="#13246e"/><circle cx="41" cy="26" r="4" fill="#13246e"/><path d="M19 38q13 13 26 0" fill="none" stroke="#13246e" stroke-width="4" stroke-linecap="round"/></svg>
+      <svg class="sk heart" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 56S6 40 6 22a13 13 0 0 1 26-4 13 13 0 0 1 26 4c0 18-26 34-26 34z" fill="#ff6b57" stroke="#fff" stroke-width="4"/></svg>
+      <div class="board">
+      <svg viewBox="0 0 800 350" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Bảng đen ghi tên lớp 10CA2">
+        <g fill="none" stroke="#f4f1e6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".92">
+          <text x="400" y="190" text-anchor="middle" font-family="Patrick Hand" font-size="130" fill="#f4f1e6" stroke="none">10CA2</text>
+          <path class="chalk" d="M250 215 Q400 240 550 212"/>
+          <text x="400" y="270" text-anchor="middle" font-family="Patrick Hand" font-size="30" fill="#ffd23f" stroke="none">Đoàn kết – Sáng tạo – Bứt phá</text>
+          <!-- formula -->
+          <text x="40" y="60" font-family="Patrick Hand" font-size="26" fill="#f4f1e6" stroke="none">a² + b² = c²</text>
+          <path class="chalk" d="M60 90 L60 140 L120 140 Z"/>
+          <!-- ball -->
+          <circle class="chalk" cx="720" cy="70" r="34"/><path class="chalk" d="M720 36 L720 104 M686 70 L754 70 M696 46 Q720 70 696 94 M744 46 Q720 70 744 94"/>
+          <!-- note -->
+          <path class="chalk" d="M80 260 L80 205 L120 196 L120 250"/><ellipse cx="70" cy="262" rx="12" ry="8"/><ellipse cx="110" cy="252" rx="12" ry="8"/>
+          <!-- trophy -->
+          <path class="chalk" d="M690 230 h60 v20 a30 30 0 0 1 -60 0 z M720 280 v20 M700 305 h40 M690 236 h-14 a14 14 0 0 0 14 20 M750 236 h14 a14 14 0 0 1 -14 20"/>
+          <!-- stars -->
+          <path d="M200 70 l6 14 15 2 -11 10 3 15 -13 -8 -13 8 3 -15 -11 -10 15 -2z" fill="#ffd23f" stroke="none"/>
+          <path d="M600 300 l4 9 10 1 -7 7 2 10 -9 -5 -9 5 2 -10 -7 -7 10 -1z" fill="#ffd23f" stroke="none"/>
+        </g>
+        <rect x="0" y="336" width="800" height="14" fill="#6b4420"/><rect x="560" y="328" width="60" height="10" rx="3" fill="#f4f1e6"/><rect x="630" y="330" width="30" height="8" rx="3" fill="#ffd23f"/>
+      </svg>
+    </div></div>
+    <div class="facts" style="margin-top:22px">
+      <div class="fact"><b>42</b>học sinh</div>
+      <div class="fact"><b>2026–2027</b>năm học</div>
+      <div class="fact"><b>Thầy Diễn Vũ</b>giáo viên chủ nhiệm</div>
+    </div>
+  </div>
+</div></header>
+<div class="ribbon" aria-hidden="true"><div class="track"><span>Đoàn kết ✦</span><span>Sáng tạo ✦</span><span>Bứt phá ✦</span><span>#10CA2 ✦</span><span>Chuyên Anh chất chơi ✦</span><span>Đoàn kết ✦</span><span>Sáng tạo ✦</span><span>Bứt phá ✦</span><span>#10CA2 ✦</span><span>Chuyên Anh chất chơi ✦</span></div></div>
+
+<section class="band" id="thay-chu-nhiem"><div class="wrap tgrid">
+  <figure class="tphoto">
+    <div class="tpic"><svg viewBox="0 0 200 200" role="img" aria-label="Ảnh đại diện thầy Diễn Vũ"><rect width="200" height="200" fill="#1d3fbf"/><circle cx="100" cy="100" r="80" fill="#ffd23f"/><circle cx="100" cy="100" r="70" fill="none" stroke="#13246e" stroke-width="3" stroke-dasharray="6 8"/><text x="100" y="124" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="68" fill="#13246e">DV</text></svg></div>
+    <figcaption>Thầy Diễn Vũ</figcaption>
+    <span class="stk s4">GVCN 10CA2</span>
+  </figure>
+  <div>
+    <h2>Thầy chủ nhiệm Diễn Vũ</h2>
+    <p class="lead">Người “thuyền trưởng” đồng hành cùng 10CA2 trong từng giờ học, từng trận đấu và từng buổi tập văn nghệ.</p>
+    <blockquote class="msg"><b>Lời nhắn của thầy gửi lớp</b><p>Khung này dành cho lời nhắn của thầy Diễn Vũ. Lớp mình nhờ thầy viết vài dòng rồi dán vào đây nhé!</p></blockquote>
+    <h3 style="margin:22px 0 12px">Điều tụi mình quý nhất ở thầy</h3>
+    <div class="grid" id="tLove" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))"></div>
+    <p class="note" style="color:var(--muted);margin-top:8px">Nội dung mẫu, lớp sửa lại theo cảm nhận thật về thầy.</p>
+    <h3 style="margin:22px 0 4px">Gửi lời cảm ơn thầy</h3>
+    <form class="new" id="newThx" style="grid-template-columns:minmax(0,1fr) auto">
+      <input id="tName" placeholder="Tên bạn" aria-label="Tên bạn" required maxlength="40">
+      <button class="btn" type="submit">Gửi thầy</button>
+      <textarea id="tText" placeholder="Viết vài lời gửi thầy Diễn Vũ…" aria-label="Lời cảm ơn" required maxlength="200" style="min-height:64px"></textarea>
+    </form>
+    <div class="thx" id="thx"></div>
+  </div>
+</div></section>
+
+<section class="band" id="hoc-tap"><div class="wrap">
+  <div class="head"><div><h2>Học tập</h2><p class="lead">Lớp chuyên Anh (CA) với lịch học dày nhưng không khô khan: học nhóm, thuyết trình, dự án và những buổi ôn thi “thâu đêm suốt sáng”.</p></div>
+  <div class="tabs" id="days" role="group" aria-label="Chọn ngày"></div></div>
+  <div class="tt">
+    <div class="card"><h3 id="dayTitle">Thời khóa biểu</h3><ul class="periods" id="periods"></ul></div>
+    <div class="card"><h3>Điểm trung bình học kỳ I (dự kiến)</h3><p class="note" style="color:var(--muted)">Điểm trung bình cả lớp theo môn, thang 10</p><div id="scores"></div></div>
+  </div>
+  <div class="grid" style="margin-top:18px" id="studyCards"></div>
+</div></section>
+
+<section class="band alt" id="the-thao"><div class="wrap">
+  <div class="head"><div><h2>Thể thao</h2><p class="lead">Sân bóng, sân cầu lông và cả giờ thể dục buổi sáng đều là “sân khấu” của 10CA2.</p></div></div>
+  <div class="split">
+    <div class="card"><h3>Lịch thi đấu &amp; kết quả</h3><div id="matches"></div></div>
+    <div class="grid" id="teams" style="grid-template-columns:minmax(0,1fr)"></div>
+  </div>
+</div></section>
+
+<section class="band" id="van-nghe"><div class="wrap">
+  <div class="head"><div><h2>Văn nghệ</h2><p class="lead">Từ hát, nhảy, kịch đến ban nhạc acoustic – 10CA2 không thiếu “nghệ sĩ” cho mỗi dịp lễ hội.</p></div></div>
+  <div class="grid" id="arts"></div>
+</div></section>
+
+<section class="band alt" id="thanh-tich"><div class="wrap">
+  <div class="head"><div><h2>Thành tích</h2><p class="lead">Những cột mốc đáng nhớ của lớp, cập nhật theo từng tháng.</p></div>
+  <div class="tabs" id="achF" role="group" aria-label="Lọc thành tích"></div></div>
+  <div class="card"><ol class="tl" id="ach"></ol></div>
+</div></section>
+
+<section class="band" id="profile"><div class="wrap">
+  <div class="head"><div><h2>Profile học sinh</h2><p class="lead">Bấm vào từng bạn để xem sở thích, ước mơ và câu nói “tủ”.</p></div>
+  <div class="tools"><label class="sr" for="q" hidden>Tìm học sinh</label><input id="q" type="search" placeholder="Tìm theo tên, sở thích…" aria-label="Tìm học sinh">
+  <select id="grp" aria-label="Lọc theo tổ"><option value="">Tất cả các tổ</option><option>Tổ 1</option><option>Tổ 2</option><option>Tổ 3</option><option>Tổ 4</option></select></div></div>
+  <div class="grid" id="pfs" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))"></div>
+</div></section>
+
+<section class="band alt" id="album"><div class="wrap">
+  <div class="head"><div><h2>Album sự kiện</h2><p class="lead">Lưu giữ khoảnh khắc của lớp. Bạn có thể thêm ảnh của mình để xem thử ngay trên trang.</p></div>
+  <label class="up">+ Thêm ảnh<input type="file" id="upl" accept="image/*" multiple></label></div>
+  <div class="tabs" id="albF" role="group" aria-label="Lọc album" style="margin-bottom:20px"></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="band" id="thuong-ngay"><div class="wrap">
+  <div class="head"><div><h2>Chuyện thường ngày</h2><p class="lead">Những mẩu chuyện nhỏ xíu ở lớp: giờ ra chơi, căng-tin, trực nhật và vô số khoảnh khắc “cười đau bụng”.</p></div></div>
+  <form class="new" id="newPost">
+    <input id="pName" placeholder="Tên bạn" aria-label="Tên bạn" required maxlength="40">
+    <select id="pTag" aria-label="Chủ đề"><option>Giờ ra chơi</option><option>Trong lớp</option><option>Căng-tin</option><option>Trực nhật</option><option>Khác</option></select>
+    <button class="btn" type="submit">Dán lên bảng</button>
+    <textarea id="pText" placeholder="Hôm nay ở lớp có chuyện gì vui?" aria-label="Nội dung" required maxlength="280"></textarea>
+  </form>
+  <div class="feed" id="feed"></div>
+</div></section>
+
+<footer class="site"><div class="wrap">
+  <div><h3>Lớp 10CA2</h3><p>Trường THPT Nguyễn Bỉnh Khiêm – Cầu Giấy, Hà Nội<br>Năm học 2026 – 2027</p></div>
+  <div><h3>Liên hệ lớp</h3><p>Lớp trưởng: Nguyễn Minh Anh<br>Email lớp: 10ca2.nbk@gmail.com</p></div>
+  <div><h3>Ghi chú</h3><p class="note">Tên, số liệu và hình trên trang là nội dung mẫu, hãy thay bằng thông tin thật của lớp.</p></div>
+</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Chi tiết"><div class="box"><button class="x" id="mx" aria-label="Đóng">×</button><div id="mbody"></div></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico={
+book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 21V5"/>',
+bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+ball:'<circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 5h-5L8 10z"/>',
+shuttle:'<path d="M12 20a3 3 0 0 1-3-3l-3-11 6 3 6-3-3 11a3 3 0 0 1-3 3z"/>',
+run:'<circle cx="14" cy="4" r="2"/><path d="M6 21l4-6 3 2v5M8 11l3-4 4 3 3 1M10 15l-2-3"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+mask:'<path d="M4 5h16v6a8 8 0 0 1-16 0z"/><path d="M8 10h2M14 10h2M9 15c2 1.5 4 1.5 6 0"/>',
+dance:'<circle cx="12" cy="4" r="2"/><path d="M12 6v7l-4 8M12 13l4 8M6 9l6 1 6-3"/>'};
+const svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ico[n]}</svg>`;
+
+/* HỌC TẬP */
+const tkb={"Thứ 2":[["Chào cờ","Sân trường"],["Tiếng Anh","Cô Lan"],["Tiếng Anh","Cô Lan"],["Toán","Thầy Dũng"],["Ngữ văn","Cô Thủy"]],
+"Thứ 3":[["Toán","Thầy Dũng"],["Vật lý","Thầy Quang"],["Tiếng Anh (Speaking)","Mr. James"],["Lịch sử","Cô Mai"],["Tin học","Thầy Huy"]],
+"Thứ 4":[["Ngữ văn","Cô Thủy"],["Ngữ văn","Cô Thủy"],["Hóa học","Cô Thảo"],["Tiếng Anh","Cô Lan"],["GDTC","Thầy Nam"]],
+"Thứ 5":[["Tiếng Anh","Cô Lan"],["Toán","Thầy Dũng"],["Sinh học","Cô Ngọc"],["Địa lý","Thầy Bình"],["HĐ trải nghiệm","Thầy Diễn Vũ"]],
+"Thứ 6":[["Toán","Thầy Dũng"],["Tiếng Anh (Writing)","Cô Lan"],["Vật lý","Thầy Quang"],["GDKT&PL","Cô Hà"],["Sinh hoạt lớp","Thầy Diễn Vũ"]]};
+const times=["7:15","8:05","9:05","9:55","10:45"];
+const days=Object.keys(tkb);
+let today=new Date().getDay();let cur=days[today>=1&&today<=5?today-1:0];
+const renderDay=()=>{
+  $('#days').innerHTML=days.map(d=>`<button type="button" aria-pressed="${d===cur}" data-d="${d}">${d}</button>`).join('');
+  $('#dayTitle').textContent='Thời khóa biểu – '+cur;
+  $('#periods').innerHTML=tkb[cur].map((p,i)=>`<li><time>${times[i]}</time><div><b>${p[0]}</b><br><small>Tiết ${i+1} · ${p[1]}</small></div></li>`).join('');
+};
+$('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.d;renderDay()}});
+renderDay();
+const sc=[["Tiếng Anh",9.1],["Ngữ văn",8.2],["Toán",8.0],["Lịch sử",8.4],["Vật lý",7.6],["Hóa học",7.4]];
+$('#scores').innerHTML=sc.map(([m,v])=>`<div style="display:flex;justify-content:space-between;margin-top:10px"><span>${m}</span><b>${v.toFixed(1)}</b></div><div class="bar"><i style="width:${v*10}%"></i></div>`).join('');
+$('#studyCards').innerHTML=[
+ ["globe","Câu lạc bộ Tiếng Anh","Chiều thứ 4 hằng tuần: debate, thuyết trình và xem phim không phụ đề."],
+ ["book","Góc tài liệu chung","Đề cương, sơ đồ tư duy, đề ôn tập được cả lớp chia sẻ theo từng môn."],
+ ["bulb","Nhóm học tập “Đôi bạn cùng tiến”","Các bạn học tốt kèm nhau theo cặp, ôn bài 30 phút trước giờ vào lớp."]
+].map(c=>`<div class="card"><div class="ic">${svg(c[0])}</div><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join('');
+
+/* THỂ THAO */
+const mt=[["12/10","Bóng đá nam vs 10A3","3 – 1","win"],["19/10","Bóng đá nam vs 10D1","2 – 2",""],["02/11","Cầu lông đôi nữ – Vòng bảng","2 – 0","win"],["16/11","Kéo co vs 10A1","Thua sát nút","lose"],["07/12","Bán kết bóng đá khối 10","Sắp diễn ra",""]];
+$('#matches').innerHTML=mt.map(m=>`<div class="match"><span class="d">${m[0]}</span><span>${m[1]}</span><span class="score ${m[3]}">${m[2]}</span></div>`).join('');
+$('#teams').innerHTML=[
+ ["ball","Đội bóng đá nam","11 cầu thủ, tập vào chiều thứ 7. Đội trưởng: Trần Đức Huy."],
+ ["shuttle","Đội cầu lông","4 tay vợt nam nữ, luyện tập giờ ra chơi tại nhà thể chất."],
+ ["run","Kéo co &amp; điền kinh","Cả lớp cùng tham gia, “sức mạnh tập thể” là vũ khí bí mật."]
+].map(c=>`<div class="card" style="display:grid;grid-template-columns:46px 1fr;gap:14px"><div class="ic" style="margin:0">${svg(c[0])}</div><div><h3>${c[1]}</h3><p>${c[2]}</p></div></div>`).join('');
+
+/* VĂN NGHỆ */
+$('#arts').innerHTML=[
+ ["mic","Tốp ca “Mùa thu Hà Nội”","Tiết mục mở màn chào mừng 20/11.","Đã biểu diễn"],
+ ["dance","Nhảy hiện đại","Nhóm 8 bạn, kết hợp K-pop và nhảy dân gian.","Đang tập"],
+ ["mask","Kịch tiếng Anh “Romeo & Juliet” phiên bản 10CA2","Kịch hài 15 phút cho English Day.","Đang tập"],
+ ["music","Ban nhạc acoustic","Guitar, cajon và 2 giọng ca chính, chơi vào giờ sinh hoạt.","Đã biểu diễn"]
+].map(c=>`<div class="card"><div class="ic">${svg(c[0])}</div><span class="tag">${c[3]}</span><h3 style="margin-top:8px">${c[1]}</h3><p>${c[2]}</p></div>`).join('');
+
+/* THÀNH TÍCH */
+const ach=[["11/2026","Văn nghệ","Giải Nhì hội diễn văn nghệ chào mừng 20/11"],["11/2026","Học tập","5 bạn đạt điểm IELTS thử từ 6.5 trở lên"],["10/2026","Thể thao","Vào bán kết giải bóng đá khối 10"],["10/2026","Phong trào","Lớp xuất sắc tháng 10 về nề nếp"],["09/2026","Phong trào","Giải Ba trang trí lớp học chào năm học mới"]];
+const cats=["Tất cả",...new Set(ach.map(a=>a[1]))];let ac="Tất cả";
+const renderAch=()=>{
+ $('#achF').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===ac}" data-c="${c}">${c}</button>`).join('');
+ $('#ach').innerHTML=ach.filter(a=>ac==="Tất cả"||a[1]===ac).map(a=>`<li><time>${a[0]}</time> · <span class="tag">${a[1]}</span><h3 style="margin-top:6px">${a[2]}</h3></li>`).join('');
+};
+$('#achF').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ac=b.dataset.c;renderAch()}});renderAch();
+
+/* PROFILE */
+const pal=["#1d3fbf","#ff6b57","#ffb703","#2a9d8f","#8e5bd6","#e76f9a"];
+const st=[
+ ["Nguyễn Minh Anh","Lớp trưởng","Tổ 1","Đọc sách, cờ vua","Nhà ngoại giao","“Cứ bình tĩnh, mọi chuyện đều có cách.”"],
+ ["Trần Đức Huy","Lớp phó thể thao","Tổ 2","Bóng đá, gym","Kỹ sư phần mềm","“Ra sân là phải hết mình!”"],
+ ["Lê Phương Linh","Lớp phó học tập","Tổ 1","Viết blog, piano","Bác sĩ","“Học đi rồi chơi, chơi xong lại học.”"],
+ ["Phạm Gia Bảo","Bí thư chi đoàn","Tổ 3","Chụp ảnh, du lịch","Nhiếp ảnh gia","“Cười lên nào, tách!”"],
+ ["Đỗ Khánh Vy","Lớp phó văn nghệ","Tổ 4","Hát, nhảy","Ca sĩ","“Âm nhạc là liều thuốc tinh thần.”"],
+ ["Hoàng Nam Khánh","Thành viên","Tổ 2","Lập trình, game","Nhà khoa học dữ liệu","“Bug chỉ là tính năng chưa được hiểu.”"],
+ ["Vũ Thu Trang","Thủ quỹ","Tổ 3","Vẽ tranh, làm bánh","Kiến trúc sư","“Tiết kiệm là quốc sách!”"],
+ ["Bùi Quang Minh","Thành viên","Tổ 4","Cầu lông, đọc truyện","Phi công","“Bầu trời là giới hạn.”"],
+ ["Ngô Hà My","Thành viên","Tổ 1","Tranh biện, podcast","Nhà báo","“Đặt câu hỏi là bắt đầu hiểu biết.”"],
+ ["Đặng Tuấn Kiệt","Tổ trưởng tổ 2","Tổ 2","Guitar, bóng rổ","Doanh nhân","“Không thử sao biết.”"],
+ ["Lý Bảo Ngọc","Thành viên","Tổ 3","Thời trang, vẽ","Nhà thiết kế","“Mỗi ngày một phong cách.”"],
+ ["Phan Đức Long","Thành viên","Tổ 4","Bơi lội, khoa học","Kỹ sư hàng không","“Thất bại là mẹ thành công.”"]];
+const ini=n=>{const w=n.split(' ');return(w[w.length-2][0]+w[w.length-1][0])};
+const ava=(n,i)=>{const c=pal[i%pal.length];return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="${c}"/><circle cx="50" cy="50" r="40" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-dasharray="4 6"/><text x="50" y="62" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="34" fill="#fff">${esc(ini(n))}</text></svg>`};
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
+const renderPf=()=>{
+ const q=norm($('#q').value.trim()),g=$('#grp').value;
+ const list=st.map((s,i)=>[s,i]).filter(([s])=>(!g||s[2]===g)&&(!q||norm(s.join(' ')).includes(q)));
+ $('#pfs').innerHTML=list.length?list.map(([s,i])=>`<button type="button" class="card pf" data-i="${i}">${ava(s[0],i)}<h3>${s[0]}</h3><div class="role">${s[1]} · ${s[2]}</div></button>`).join(''):'<div class="empty card">Không tìm thấy bạn nào phù hợp.</div>';
+};
+$('#q').addEventListener('input',renderPf);$('#grp').addEventListener('change',renderPf);renderPf();
+const modal=$('#modal'),mb=$('#mbody');let lastFocus=null;
+const open=h=>{lastFocus=document.activeElement;mb.innerHTML=h;modal.classList.add('open');$('#mx').focus()};
+const close=()=>{modal.classList.remove('open');mb.innerHTML='';lastFocus&&lastFocus.focus()};
+$('#mx').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});
+$('#pfs').addEventListener('click',e=>{const b=e.target.closest('.pf');if(!b)return;const i=+b.dataset.i,s=st[i];
+ open(`<div class="pfd">${ava(s[0],i)}<div><h2 style="font-size:34px">${s[0]}</h2><span class="tag">${s[1]}</span><dl><dt>Tổ</dt><dd>${s[2]}</dd><dt>Sở thích</dt><dd>${s[3]}</dd><dt>Ước mơ</dt><dd>${s[4]}</dd><dt>Câu nói “tủ”</dt><dd><i>${s[5]}</i></dd></dl></div></div>`)});
+
+/* ALBUM */
+const scene=(a,b,k)=>{const shapes=[
+ `<circle cx="240" cy="70" r="30" fill="#ffd23f"/><path d="M0 220 Q80 150 160 200 T320 180 V240 H0z" fill="${b}"/>`,
+ `<rect x="40" y="110" width="240" height="130" fill="${b}"/><path d="M30 115 L160 50 L290 115z" fill="#ffd23f"/><rect x="140" y="170" width="40" height="70" fill="#fff" opacity=".8"/>`,
+ `<circle cx="160" cy="130" r="60" fill="#fff" opacity=".9"/><path d="M160 70 L160 190 M100 130 L220 130" stroke="${b}" stroke-width="6"/><rect y="200" width="320" height="40" fill="${b}"/>`,
+ `<path d="M60 240 L110 110 L160 240z M150 240 L210 80 L270 240z" fill="${b}"/><circle cx="210" cy="60" r="16" fill="#ffd23f"/>`];
+ return `<svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><rect width="320" height="240" fill="url(#g${k})"/>${shapes[k%4]}</svg>`};
+let photos=[
+ ["Khai giảng năm học mới","Khai giảng","05/09/2026","#7aa2ff","#1d3fbf"],
+ ["Trang trí lớp học","Khai giảng","08/09/2026","#ffd98a","#ff6b57"],
+ ["Trận bán kết bóng đá","Thể thao","19/10/2026","#9be7c4","#2a9d8f"],
+ ["Kéo co khối 10","Thể thao","16/11/2026","#ffc9a8","#ff6b57"],
+ ["Tốp ca 20/11","20/11","20/11/2026","#d6c4ff","#8e5bd6"],
+ ["Tặng hoa thầy cô","20/11","20/11/2026","#ffc4d8","#e76f9a"],
+ ["Dã ngoại Ba Vì","Dã ngoại","25/10/2026","#b8e6a8","#2f7d46"],
+ ["Lửa trại cả lớp","Dã ngoại","25/10/2026","#ffb38a","#13246e"]
+].map((p,k)=>({t:p[0],c:p[1],d:p[2],html:scene(p[3],p[4],k)}));
+let af="Tất cả",view=[],li=0;
+const renderGal=()=>{
+ const cs=["Tất cả",...new Set(photos.map(p=>p.c))];
+ $('#albF').innerHTML=cs.map(c=>`<button type="button" aria-pressed="${c===af}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+ view=photos.filter(p=>af==="Tất cả"||p.c===af);
+ $('#gal').innerHTML=view.map((p,i)=>`<figure class="ph" tabindex="0" role="button" data-i="${i}" aria-label="Xem ảnh ${esc(p.t)}"><div class="img">${p.html}</div><figcaption>${esc(p.t)}</figcaption><small>${esc(p.d)} · ${esc(p.c)}</small></figure>`).join('');
+};
+const showLb=()=>{const p=view[li];open(`<div class="lbimg">${p.html}</div><div class="lbnav"><button class="btn" type="button" id="pv" aria-label="Ảnh trước">‹ Trước</button><div style="text-align:center"><b>${esc(p.t)}</b><br><small style="color:var(--muted)">${esc(p.d)} · ${li+1}/${view.length}</small></div><button class="btn" type="button" id="nx" aria-label="Ảnh sau">Sau ›</button></div>`);
+ $('#pv').onclick=()=>{li=(li-1+view.length)%view.length;showLb()};$('#nx').onclick=()=>{li=(li+1)%view.length;showLb()}};
+$('#albF').addEventListener('click',e=>{const b=e.target.closest('button');if(b){af=b.dataset.c;renderGal()}});
+const pick=e=>{const f=e.target.closest('.ph');if(f){li=+f.dataset.i;showLb()}};
+$('#gal').addEventListener('click',pick);$('#gal').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}});
+$('#upl').addEventListener('change',e=>{const d=new Date().toLocaleDateString('vi-VN');
+ for(const f of e.target.files){const u=URL.createObjectURL(f);const im=document.createElement('img');im.src=u;im.alt='';
+  photos.unshift({t:f.name.replace(/\.[^.]+$/,''),c:"Ảnh của bạn",d,html:im.outerHTML})}
+ af="Ảnh của bạn";renderGal();e.target.value=''});
+renderGal();
+document.addEventListener('keydown',e=>{if(!modal.classList.contains('open'))return;if(e.key==='Escape')close();
+ if($('#nx')){if(e.key==='ArrowRight')$('#nx').click();if(e.key==='ArrowLeft')$('#pv').click()}});
+
+/* CHUYỆN THƯỜNG NGÀY */
+const seed=[
+ {n:"Khánh Vy",t:"Trong lớp",x:"Cô vừa quay lên bảng là cả lớp đồng thanh “Cô ơi, hôm nay kiểm tra miệng nghỉ được không ạ?” 😅",l:24,d:"28/11"},
+ {n:"Gia Bảo",t:"Căng-tin",x:"Xếp hàng mua bánh mì 10 phút, đến lượt thì hết. Bài học: chạy nhanh hơn ở giờ ra chơi!",l:31,d:"27/11"},
+ {n:"Minh Anh",t:"Trực nhật",x:"Tổ 1 trực nhật tuần này, lớp sạch bong. Ai làm rơi vỏ kẹo thì nhặt giúp tổ nhé!",l:12,d:"26/11"},
+ {n:"Nam Khánh",t:"Giờ ra chơi",x:"Giải cờ caro không chính thức của lớp: Long đang giữ kỷ lục 7 trận thắng liên tiếp.",l:18,d:"25/11"}];
+let posts=seed;try{const s=localStorage.getItem('10ca2-posts');if(s)posts=JSON.parse(s)}catch(_){}
+const save=()=>{try{localStorage.setItem('10ca2-posts',JSON.stringify(posts))}catch(_){}};
+const renderFeed=()=>{$('#feed').innerHTML=posts.map((p,i)=>`<article class="post"><span class="tag">${esc(p.t)}</span><p>${esc(p.x)}</p><footer><span>${esc(p.n)} · ${esc(p.d)}</span><button class="like" type="button" data-i="${i}" aria-label="Thích">♥ ${+p.l||0}</button></footer></article>`).join('')};
+$('#feed').addEventListener('click',e=>{const b=e.target.closest('.like');if(b){posts[+b.dataset.i].l++;save();renderFeed()}});
+$('#newPost').addEventListener('submit',e=>{e.preventDefault();const n=$('#pName').value.trim(),x=$('#pText').value.trim();if(!n||!x)return;
+ const now=new Date();posts.unshift({n,t:$('#pTag').value,x,l:0,d:String(now.getDate()).padStart(2,'0')+'/'+String(now.getMonth()+1).padStart(2,'0')});save();renderFeed();$('#pText').value=''});
+renderFeed();
+
+/* THẦY CHỦ NHIỆM */
+$('#tLove').innerHTML=[["Luôn lắng nghe","Chuyện gì kể với thầy cũng được thầy nghe hết, không phán xét."],["Nghiêm mà vui","Giờ sinh hoạt nghiêm túc nhưng lúc nào cũng có tiếng cười."],["Đồng hành mọi phong trào","Từ sân bóng đến sân khấu, thầy luôn có mặt cổ vũ."]]
+ .map(c=>`<div class="card"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');
+let thx=[{n:"Cả lớp 10CA2",x:"Cảm ơn thầy đã luôn ở bên tụi em!"}];
+try{const s=localStorage.getItem('10ca2-thx');if(s)thx=JSON.parse(s)}catch(_){}
+const renderThx=()=>{$('#thx').innerHTML=thx.map(t=>`<div><b>${esc(t.n)}</b>${esc(t.x)}</div>`).join('')};
+$('#newThx').addEventListener('submit',e=>{e.preventDefault();const n=$('#tName').value.trim(),x=$('#tText').value.trim();if(!n||!x)return;
+ thx.unshift({n,x});try{localStorage.setItem('10ca2-thx',JSON.stringify(thx))}catch(_){}renderThx();$('#tText').value=''});
+renderThx();
+
+/* menu active */
+const links=[...document.querySelectorAll('#menu a')];
+const io=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));const a=links.find(a=>a.classList.contains('on'));a&&a.scrollIntoView({block:'nearest',inline:'nearest'})}},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
